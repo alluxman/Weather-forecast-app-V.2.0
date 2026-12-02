@@ -1,23 +1,19 @@
-# Weather forecast app
+# Weather forecast app V.2.0
 
-**Autor:** Alexandra Manieva
+**Author:** Alexandra Manieva
 
 ## Project plan
 
 ### Project description
 
-Weather forecast app is a web application that allows users to search for a city and view its current weather information.
+Weather forecast app V.2.0 is an updated version of my previous Weather app project. The application allows users to search for a city and check its current weather conditions using the Open-Meteo API.
 
-The application uses the Open-Meteo Geocoding API to find city coordinates and the Open-Meteo Weather Forecast API to retrieve current weather data.
-
-### Wireframe
-
-![Wireframe](img/wireframe.png)
+In this version, I have updated the application by using jQuery for event handling, AJAX requests and DOM manipulation, and Bootstrap for the user interface. Users can search for different cities and view current weather information without reloading the page.
 
 ## Web links
 
 - **[Published application](https://alluxman.github.io/Weather-forecast-app/)**
-- **[GitHub repository](https://github.com/alluxman/Weather-forecast-app)**
+- **[GitHub repository](https://github.com/alluxman/Weather-forecast-app-V.2.0)**
 
 ## Features
 
@@ -25,28 +21,39 @@ The application uses the Open-Meteo Geocoding API to find city coordinates and t
 - Display current temperature
 - Show weather conditions
 - Display feels-like temperature, humidity and wind speed
-- Handle invalid city names and API errors
+- Handle empty searches, invalid city names and API errors
+- Update weather information without reloading the page
 
 ## Screenshots
 
-![First screenshot of the application](img/screenshot1.png)
-![Second screenshot of the application](img/screenshot2.png)
+### Wireframe
+
+![Wireframe](img/wireframe.png)
+
+### Previous version
+
+![Screenshot of the previous version](img/screenshot1.png)
+
+### Weather forecast app V.2.0
+
+![First screenshot of the updated version](img/screenshot3.png)
+![Second screenshot of the updated version](img/screenshot4.png)
 
 ## Technologies
 
 - HTML
 - CSS
 - JavaScript
-- REST API
-- Fetch API
+- jQuery
+- Bootstrap
 
 ## Self-assessment and learning reflection
 
-During this project, I learned how to get data from a REST API and use it in a web application. I used the Open-Meteo API to search for cities and display their current weather information.
+In this project, I updated my previous Weather App by using JavaScript libraries. I learned how to use jQuery for handling form events, making AJAX requests and updating the page content.
 
-I practised using JavaScript Fetch API, working with JSON data and updating the page based on API responses. I also learned how to handle situations when a city is not found or a request fails.
+I practised using jQuery's $.ajax() method to retrieve data from the Open-Meteo API and display current weather information. I also used Bootstrap to improve the application layout and make the interface more responsive.
 
-The most challenging part was understanding how to work with two API requests and how to handle their responses. I am now more familiar with using APIs and working with data from external sources.
+The most challenging part was understanding how to replace the previous JavaScript methods with jQuery and how to handle the API responses using .then() and .catch(). This project helped me become more familiar with jQuery, AJAX requests and using external libraries in web applications.
 
 ## Sources and acknowledgements
 
@@ -54,4 +61,4 @@ The most challenging part was understanding how to work with two API requests an
 - [Open-Meteo](https://open-meteo.com/) used to retrieve city coordinates and current weather data
 - [Figma](https://www.figma.com/) used to create the wireframe
 - AI tool used: *ChatGPT*
-  - ChatGPT helped me understand JavaScript, Fetch API and REST API requests, troubleshoot code, improve the application layout and prepare the README. I tested the changes in my own project
+  - ChatGPT helped me understand jQuery, AJAX requests and Bootstrap, troubleshoot code, improve the application layout and prepare the README. I tested the changes in my own project and reviewed the code to understand how it works.

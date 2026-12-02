@@ -4,7 +4,7 @@ $("#search-form").on("submit", function(event) {
     const city = $("#city-input").val().trim();
     if (city === "") {
         $("#weather-card").html(`
-            <div class="card-body text-center">
+            <div class="card-body p-4 text-center">
                 <h2 class="card-title">Please enter a city name</h2>
                 <p class="card-text">City name cannot be empty</p>
             </div>`);
@@ -14,7 +14,7 @@ $("#search-form").on("submit", function(event) {
     getCityCoordinates(city).then(cityData => {
         if (!cityData) {
             $("#weather-card").html(`
-                <div class="card-body text-center">
+                <div class="card-body p-4 text-center">
                     <h2 class="card-title">City not found</h2>
                     <p class="card-text">Please enter a valid city name</p>
                 </div>`);
@@ -22,20 +22,20 @@ $("#search-form").on("submit", function(event) {
         }
         return getWeather(cityData.latitude, cityData.longitude).then(weather => {
             $("#weather-card").html(`
-                <div class="card-body text-center">
+                <div class="card-body p-4 text-center">
                     <h2 class="card-title">${cityData.name}, ${cityData.country}</h2>
-                    <p class="fs-5 text-muted">${getWeatherDescription(weather.weather_code)}</p>
-                    <p class="fs-1 fw-bold my-3">${weather.temperature_2m} °C</p>
+                    <p class="fs-5 text-secondary mb-2">${getWeatherDescription(weather.weather_code)}</p>
+                    <p class="display-5 fw-bold my-3">${weather.temperature_2m} °C</p>
                     <div class="mt-4 pt-3 border-top">
-                        <p class="mb-2 text-muted">Feels like: ${weather.apparent_temperature} °C</p>
-                        <p class="mb-2 text-muted">Humidity: ${weather.relative_humidity_2m}%</p>
-                        <p class="mb-2 text-muted">Wind speed: ${weather.wind_speed_10m} km/h</p>
+                        <p class="mb-3 text-secondary">Feels like: ${weather.apparent_temperature} °C</p>
+                        <p class="mb-3 text-secondary">Humidity: ${weather.relative_humidity_2m}%</p>
+                        <p class="mb-0 text-secondary">Wind speed: ${weather.wind_speed_10m} km/h</p>
                     </div>
                 </div>`);
         });
     }).catch(error => {
         $("#weather-card").html(`
-            <div class="card-body text-center">
+            <div class="card-body p-4 text-center">
                 <h2 class="card-title">Something went wrong</h2>
                 <p class="card-text">Unable to load weather data. Please try again.</p>
             </div>`);
