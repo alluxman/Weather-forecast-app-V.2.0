@@ -12,7 +12,7 @@ In this version, I have updated the application by using jQuery for event handli
 
 ## Web links
 
-- **[Published application](https://alluxman.github.io/Weather-forecast-app/)**
+- **[Published application](https://alluxman.github.io/Weather-forecast-app-V.2.0/)**
 - **[GitHub repository](https://github.com/alluxman/Weather-forecast-app-V.2.0)**
 
 ## Features
