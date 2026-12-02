@@ -1,76 +1,85 @@
-// Get HTML elements
-const searchForm = document.getElementById("search-form");
-const cityInput = document.getElementById("city-input");
-const weatherCard = document.getElementById("weather-card");
-
-// Listen for form submission
-searchForm.addEventListener("submit", function(event) {
+$("#search-form").on("submit", function(event) {
     event.preventDefault();
 
-    const city = cityInput.value.trim();
+    const city = $("#city-input").val().trim();
     if (city === "") {
+        $("#weather-card").html(`
+            <div class="card-body text-center">
+                <h2 class="card-title">Please enter a city name</h2>
+                <p class="card-text">City name cannot be empty</p>
+            </div>`);
         return;
     }
     
     getCityCoordinates(city).then(cityData => {
         if (!cityData) {
-            weatherCard.innerHTML = `
-                <h2>City not found</h2>
-                <p>Please enter a valid city name</p>
-            `;
+            $("#weather-card").html(`
+                <div class="card-body text-center">
+                    <h2 class="card-title">City not found</h2>
+                    <p class="card-text">Please enter a valid city name</p>
+                </div>`);
             return;
         }
         return getWeather(cityData.latitude, cityData.longitude).then(weather => {
-            weatherCard.innerHTML = `
-                <h2>${cityData.name}, ${cityData.country}</h2>
-                <p class="weather-description">${getWeatherDescription(weather.weather_code)}</p>
-                <p class="temperature">${weather.temperature_2m} °C</p>
-                <div class="weather-details">
-                    <p>Feels like: ${weather.apparent_temperature} °C</p>
-                    <p>Humidity: ${weather.relative_humidity_2m}%</p>
-                    <p>Wind speed: ${weather.wind_speed_10m} km/h</p>
-                </div>
-            `;
+            $("#weather-card").html(`
+                <div class="card-body text-center">
+                    <h2 class="card-title">${cityData.name}, ${cityData.country}</h2>
+                    <p class="fs-5 text-muted">${getWeatherDescription(weather.weather_code)}</p>
+                    <p class="fs-1 fw-bold my-3">${weather.temperature_2m} °C</p>
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="mb-2 text-muted">Feels like: ${weather.apparent_temperature} °C</p>
+                        <p class="mb-2 text-muted">Humidity: ${weather.relative_humidity_2m}%</p>
+                        <p class="mb-2 text-muted">Wind speed: ${weather.wind_speed_10m} km/h</p>
+                    </div>
+                </div>`);
         });
     }).catch(error => {
-        weatherCard.innerHTML = `
-            <h2>Something went wrong</h2>
-            <p>Unable to load weather data. Please try again.</p>
-        `;
+        $("#weather-card").html(`
+            <div class="card-body text-center">
+                <h2 class="card-title">Something went wrong</h2>
+                <p class="card-text">Unable to load weather data. Please try again.</p>
+            </div>`);
         console.error("Error:", error);
     });
 });
 // Search for a city using the geocoding API (open-meteo.com)
-async function getCityCoordinates(city) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
-
-    const response = await fetch(url);
-    if(!response.ok) {
-        throw new Error("Geocoding request failed");
-    }
-
-    const data = await response.json();
-
-    if (!data.results || data.results.length === 0){
-        return null;
-    }
-    return data.results[0];
+function getCityCoordinates(city) {
+    return $.ajax({
+        url: "https://geocoding-api.open-meteo.com/v1/search",
+        method: "GET",
+        dataType: "json",
+        data: {
+            name: city,
+            count: 1,
+            language: "en",
+            format: "json"
+        }
+    }).then(function(data) {
+        if (!data.results || data.results.length === 0) {
+            return null;
+        }
+        return data.results[0];
+    });
 }
-
 // Get current weather using the Weather Forecast API
-async function getWeather(latitude, longitude) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
-
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error("Weather request failed");
-    }
-
-    const data = await response.json();
-
-    return data.current;
+function getWeather(latitude, longitude) {
+    return $.ajax({
+        url: "https://api.open-meteo.com/v1/forecast",
+        method: "GET",
+        dataType: "json",
+        data: {
+            latitude: latitude,
+            longitude: longitude,
+            current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+            timezone: "auto"
+        }
+    }).then(function(data) {
+        if (!data.current) {
+            return null;
+        }
+        return data.current;
+    });
 }
-
 // Get weather description from weather code
 function getWeatherDescription(code) {
     const descriptions = {

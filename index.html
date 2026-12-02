@@ -4,24 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather app</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <h1>Weather forecast App</h1>
-        <p>Check the current weather in your city</p>
-    </header>
-<!-- City search form -->
-    <form id="search-form">
-        <input type="text" id="city-input" placeholder="Enter city name ...">
-        <button type="submit">Search</button>
-    </form>
-<!-- Weather information card -->
-    <section id="weather-card">
-        <h2>No city selected yet</h2>
-        <p>Enter a city name above to see the weather forecast</p>
-    </section>
-
+    <div class="container mt-4">
+        <header class="text-center my-4">
+            <h1>Weather forecast App</h1>
+            <p>Check the current weather in your city</p>
+        </header>
+    <!-- City search form -->
+        <form id="search-form" class="d-flex justify-content-center gap-2 mb-4">
+            <input type="text" id="city-input" class="form-control" placeholder="Enter city name ...">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    <!-- Weather information card -->
+        <section id="weather-card" class="card shadow-sm mx-auto text-center" style="max-width: 400px;">
+            <div class="card-body text-center">
+                <h2 class="card-title">No city selected yet</h2>
+                <p class="card-text">Enter a city name above to see the weather forecast</p>
+            </div>
+        </section>
+    </div>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
     <script src="js/script.js"></script>
 </body>
 </html>
